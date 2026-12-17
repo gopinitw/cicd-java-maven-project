@@ -2,13 +2,13 @@ pipeline {
   agent any
 
   environment {
-    PROJECT_ID = "project-addaa4da-17e4-4d6e-ab0"
-    REGION     = "us-central1"
+    PROJECT_ID = "plucky-command-511816-g5"
+    REGION     = "asia-south1"
     REPO       = "java-repo"
     IMAGE_NAME = "demo-app"
-    IMAGE      = "us-central1-docker.pkg.dev/$PROJECT_ID/$REPO/demo-app"
-    CLUSTER    = "dev"
-    ZONE       = "us-central1-a"
+    IMAGE      = "asia-south1-docker.pkg.dev/$PROJECT_ID/$REPO/demo-app"
+    CLUSTER    = "my-gke-cluster"
+    ZONE       = "asia-south1-a"
   }
 
   stages {
@@ -35,7 +35,7 @@ pipeline {
           gcloud auth list
 
           # Configure Docker for Artifact Registry
-          gcloud auth configure-docker us-central1-docker.pkg.dev --quiet
+          gcloud auth configure-docker asia-south1-docker.pkg.dev --quiet
         '''
       }
     }
